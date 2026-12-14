@@ -1,0 +1,55 @@
+/* Dukaa · styles communs */
+:root{
+  --malachite:#0B6B4F; --malachite-fonce:#08553F; --malachite-pale:#E6F0EB;
+  --safran:#F2A93B; --safran-pale:#FDF1DC;
+  --encre:#14110F; --texte:#2E2A26; --doux:#6F675F; --ligne:#E5DDD0;
+  --sable:#F6F1E9; --blanc:#FFFFFF; --erreur:#B42318;
+  --action:var(--malachite); --sur-action:#FFFFFF;
+  --rayon:12px;
+  --titre:"Schibsted Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--titre);font-weight:400;background:var(--sable);color:var(--texte);line-height:1.55;font-size:16px;min-height:100vh}
+h1,h2,h3{font-family:var(--titre);color:var(--encre);letter-spacing:-.02em;line-height:1.1}
+h1{font-weight:800}
+h2,h3{font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none !important}
+a{color:var(--action)}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.04em}
+
+/* Marque */
+.marque{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--encre);font-weight:800;font-size:20px;letter-spacing:-.02em;min-height:44px}
+.marque img{width:32px;height:32px;object-fit:contain}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid transparent;border-radius:var(--rayon);background:var(--action);color:var(--sur-action);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:filter .15s,background .15s;white-space:nowrap}
+.btn:hover{filter:brightness(.92)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.plein{width:100%;min-height:52px}
+.btn.secondaire{background:var(--blanc);color:var(--encre);border-color:var(--ligne)}
+.btn.secondaire:hover{filter:none;background:var(--sable)}
+.btn.petit{min-height:44px;padding:0 14px;font-size:15px}
+.btn.danger{background:var(--blanc);color:var(--erreur);border-color:var(--ligne)}
+.lien{background:none;border:0;color:var(--action);font-weight:600;cursor:pointer;min-height:44px;padding:0;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+
+/* Champs */
+label{display:block;font-weight:600;color:var(--encre);margin-bottom:6px;font-size:15px}
+label small,.aide{font-weight:400;color:var(--doux);font-size:14px}
+.aide{margin-top:6px}
+.champ{margin-bottom:18px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--ligne);border-radius:10px;background:var(--blanc);font-size:16px}
+textarea{min-height:92px;resize:vertical}
+input[type=file]{padding:10px;min-height:0;font-size:15px}
+.erreur{color:var(--erreur);font-size:15px;margin:0 0 14px}
+.ok{color:var(--malachite);font-size:15px;margin:0 0 14px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--encre);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:60;max-width:calc(100vw - 40px)}
+
+/* Chiffres alignés seulement là où il y a des montants (pas sur la ponctuation) */
+.tnum,.val,.prix,.total,.lignes,.commande li,.montant-gros,.stat,.qte,.badge,.mono{font-variant-numeric:tabular-nums}
+.lien{white-space:nowrap}

@@ -3,155 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dukaa · Votre boutique en ligne, vos commandes sur WhatsApp</title>
-<meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis un lien, la commande arrive sur votre WhatsApp avec le bon total.">
-<meta name="theme-color" content="#F7F6F2">
+<title>Dukaa · Votre boutique en ligne. Les commandes arrivent sur WhatsApp.</title>
+<meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis un lien, la commande arrive sur votre WhatsApp avec un numéro et le bon total. 14 jours gratuits.">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/commun.css">
 <style>
-  :root{
-    --encre:#15171A; --texte:#2B2D31; --doux:#6B6B66; --ligne:#E4E2DC;
-    --papier:#F7F6F2; --carte:#FFFFFF; --action:#1F5F4A; --action-fonce:#174A39;
-    --rayon:12px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--papier);color:var(--texte);line-height:1.55;font-size:17px}
-  a{color:inherit}
-  .conteneur{max-width:1080px;margin:0 auto;padding:0 20px}
-
-  header{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+  body{font-size:17px}
+  .conteneur{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,241,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
   .barre{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--encre);text-decoration:none}
-  .logo span{color:var(--action)}
-  .lien-connexion{font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+  .barre .lien{color:var(--encre)}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:var(--rayon);background:var(--action);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
-  .btn:hover{background:var(--action-fonce)}
-  .btn:focus-visible,.lien-connexion:focus-visible{outline:3px solid var(--action);outline-offset:3px}
+  .hero{padding-top:56px;padding-bottom:64px}
+  .pastille{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--encre);background:var(--safran-pale);border:1px solid #F3D9A8;border-radius:20px;padding:4px 12px;margin-bottom:22px}
+  .pastille i{width:8px;height:8px;border-radius:50%;background:var(--safran)}
+  .hero h1{font-size:clamp(38px,10vw,68px);line-height:1.02;max-width:13ch}
+  .hero p.accroche{font-size:19px;color:var(--doux);max-width:34ch;margin:22px 0 30px}
+  .hero .btn{min-height:54px;padding:0 28px;font-size:17px}
+  .sous{font-size:14px;color:var(--doux);margin-top:14px}
 
-  .hero{padding-top:64px;padding-bottom:56px}
-  .surtitre{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--action);margin-bottom:18px}
-  h1{font-size:clamp(36px,9vw,64px);line-height:1.04;letter-spacing:-.035em;color:var(--encre);font-weight:700;max-width:14ch}
-  .accroche{font-size:19px;color:var(--doux);max-width:36ch;margin:22px 0 32px}
-  .sous-btn{font-size:14px;color:var(--doux);margin-top:14px}
-
-  .apercu{margin-top:48px;display:grid;gap:14px}
-  .bulle{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px 20px;max-width:360px;font-size:15px}
-  .bulle .tete{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--encre);margin-bottom:10px}
-  .bulle .num{font-variant-numeric:tabular-nums;color:var(--action)}
-  .bulle ul{list-style:none;display:grid;gap:4px;color:var(--texte)}
-  .bulle li{display:flex;justify-content:space-between;gap:12px}
-  .bulle .total{border-top:1px solid var(--ligne);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-weight:700;color:var(--encre)}
-  .bulle.wa{background:#E7F3EC;border-color:#CFE6D8;margin-left:auto}
+  .telephone{width:300px;max-width:100%;margin:48px auto 0;background:var(--encre);border-radius:38px;padding:10px}
+  .ecran{background:var(--sable);border-radius:30px;overflow:hidden;height:560px;display:flex;flex-direction:column}
+  .ecran .tete{padding:28px 18px 14px;border-bottom:1px solid var(--ligne)}
+  .ecran .logo-b{width:40px;height:40px;border-radius:10px;background:#9A3412;color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .ecran .nom{font-weight:800;font-size:20px;color:var(--encre);letter-spacing:-.02em}
+  .ecran .ville{font-size:13px;color:var(--doux)}
+  .ecran .cats{display:flex;gap:6px;padding:12px 18px}
+  .ecran .cats span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:14px;border:1px solid var(--ligne);background:#fff}
+  .ecran .cats span.on{background:var(--encre);color:#fff;border-color:var(--encre)}
+  .ecran ul{list-style:none;padding:0 18px;flex:1}
+  .ecran li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ligne)}
+  .ecran .ph{width:48px;height:48px;border-radius:10px;flex-shrink:0}
+  .ecran .info{flex:1;font-size:13px}
+  .ecran .info b{display:block;color:var(--encre);font-size:14px}
+  .ecran .qte{width:28px;height:28px;border-radius:50%;background:#9A3412;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .ecran .panier{margin:12px;border-radius:12px;background:#9A3412;color:#fff;font-weight:600;font-size:14px;padding:13px;display:flex;justify-content:space-between}
+  .wa{max-width:300px;margin:18px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px 16px;font-size:14px}
+  .wa .t{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--encre);margin-bottom:6px}
+  .wa .t .mono{color:var(--malachite)}
+  .wa p{color:var(--doux)}
 
   section{padding:64px 0;border-top:1px solid var(--ligne)}
-  h2{font-size:clamp(28px,6vw,40px);letter-spacing:-.03em;line-height:1.1;color:var(--encre);margin-bottom:36px;max-width:20ch}
-  .benefices{display:grid;gap:36px}
-  .benefice .n{font-weight:700;color:var(--action);font-variant-numeric:tabular-nums;margin-bottom:10px;display:block}
-  .benefice h3{font-size:21px;color:var(--encre);letter-spacing:-.015em;margin-bottom:8px}
-  .benefice p{color:var(--doux)}
+  h2{font-size:clamp(28px,7vw,42px);margin-bottom:32px;max-width:18ch}
+  .etapes{list-style:none;display:grid;gap:28px}
+  .etapes li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .etapes .n{width:44px;height:44px;border-radius:12px;border:1px solid var(--ligne);background:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:500;color:var(--malachite)}
+  .etapes h3{font-size:20px;margin-bottom:4px}
+  .etapes p{color:var(--doux)}
 
-  .prix{background:var(--carte);border:1px solid var(--ligne);border-radius:20px;padding:32px 24px;max-width:460px}
-  .montant{font-size:56px;font-weight:700;letter-spacing:-.04em;color:var(--encre);line-height:1}
-  .montant small{font-size:18px;font-weight:500;color:var(--doux);letter-spacing:0}
-  .prix ul{list-style:none;margin:24px 0 28px;display:grid;gap:12px}
+  .argent{background:var(--encre);border-radius:16px;padding:32px 24px}
+  .argent h2{color:#fff;margin-bottom:14px}
+  .argent p{max-width:46ch;color:#CFC6B8}
+  .argent .trait{width:40px;height:4px;background:var(--safran);border-radius:2px;margin-bottom:20px}
+
+  .prix{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:28px 22px;max-width:440px}
+  .montant-gros{font-size:58px;font-weight:800;letter-spacing:-.04em;color:var(--encre);line-height:1}
+  .montant-gros small{font-size:18px;font-weight:400;color:var(--doux);letter-spacing:0}
+  .prix .essai{display:inline-block;margin:14px 0 4px;font-weight:600;color:var(--malachite)}
+  .prix ul{list-style:none;margin:18px 0 26px;display:grid;gap:12px}
   .prix li{padding-left:26px;position:relative}
-  .prix li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:7px;border-left:2px solid var(--action);border-bottom:2px solid var(--action);transform:rotate(-45deg)}
-  .prix .btn{width:100%}
-  .note-prix{font-size:14px;color:var(--doux);margin-top:14px}
+  .prix li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:2px solid var(--malachite);border-bottom:2px solid var(--malachite);transform:rotate(-45deg)}
 
-  footer{border-top:1px solid var(--ligne);padding:32px 0 48px;color:var(--doux);font-size:14px}
+  .faq details{border-bottom:1px solid var(--ligne)}
+  .faq summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;color:var(--encre);font-size:18px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-weight:400;font-size:26px;color:var(--doux)}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{color:var(--doux);padding:0 0 20px;max-width:60ch}
 
-  @media (min-width:820px){
-    .hero{padding-top:96px;padding-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
-    .apercu{margin-top:0}
-    .benefices{grid-template-columns:repeat(3,1fr)}
-    .prix-zone{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .fin{text-align:center}
+  .fin h2{margin:0 auto 24px}
+  footer{border-top:1px solid var(--ligne);padding:28px 0 44px;color:var(--doux);font-size:14px}
+  footer .conteneur{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+  @media (min-width:880px){
+    .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-top:80px}
+    .telephone{margin-top:0}
+    .etapes{grid-template-columns:repeat(3,1fr)}
+    .etapes li{grid-template-columns:1fr}
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="conteneur barre">
-    <a class="logo" href="/">dukaa<span>.</span></a>
-    <a class="lien-connexion" href="/app.html">Se connecter</a>
+    <a class="marque" href="/"><img data-logo src="/logo.png" alt="">dukaa</a>
+    <a class="lien" href="/app.html">Se connecter</a>
   </div>
 </header>
 
 <main>
   <div class="conteneur hero">
     <div>
-      <p class="surtitre">Pour les commerçants</p>
-      <h1>Votre boutique en ligne. Vos commandes sur WhatsApp.</h1>
-      <p class="accroche">Boutique, restaurant, pâtisserie, pharmacie : créez votre vitrine en 2 minutes et partagez un seul lien à vos clients.</p>
+      <span class="pastille"><i></i>Boutiques, restaurants, pharmacies, quincailleries</span>
+      <h1>Votre boutique en ligne. Les commandes arrivent sur WhatsApp.</h1>
+      <p class="accroche">Mettez vos produits et vos prix, partagez un lien. Vos clients commandent, vous recevez la commande sur WhatsApp avec le bon total.</p>
       <a class="btn" href="/app.html#inscription">Créer ma boutique</a>
-      <p class="sous-btn">14 jours gratuits. Sans carte bancaire.</p>
+      <p class="sous">14 jours gratuits, sans carte bancaire.</p>
     </div>
 
-    <div class="apercu" aria-hidden="true">
-      <div class="bulle">
-        <div class="tete"><span>Panier</span><span>Chez Mama Neema</span></div>
-        <ul>
-          <li><span>2 × Pain au lait</span><span>3 000 CDF</span></li>
-          <li><span>1 × Gâteau chocolat</span><span>25 000 CDF</span></li>
-        </ul>
-        <div class="total"><span>Total</span><span>28 000 CDF</span></div>
+    <div>
+      <div class="telephone" aria-hidden="true">
+        <div class="ecran">
+          <div class="tete">
+            <div class="logo-b">M</div>
+            <div class="nom">Pâtisserie Mama Neema</div>
+            <div class="ville">Goma, Himbi</div>
+          </div>
+          <div class="cats"><span class="on">Tout</span><span>Gâteaux</span><span>Pains</span></div>
+          <ul>
+            <li><div class="ph" style="background:#E9C89B"></div><div class="info"><b>Pain au lait</b>1 500 FC</div><div class="qte">2</div></li>
+            <li><div class="ph" style="background:#6B3E26"></div><div class="info"><b>Gâteau chocolat</b>25 000 FC</div><div class="qte">1</div></li>
+            <li><div class="ph" style="background:#F1DDB5"></div><div class="info"><b>Beignets (x10)</b>2 000 FC</div></li>
+          </ul>
+          <div class="panier"><span>Voir la commande</span><span>28 000 FC</span></div>
+        </div>
       </div>
-      <div class="bulle wa">
-        <div class="tete"><span>Nouvelle commande</span><span class="num">A7K3</span></div>
-        <ul>
-          <li><span>Client</span><span>Grâce M.</span></li>
-          <li><span>Total</span><span>28 000 CDF</span></li>
-        </ul>
+      <div class="wa" aria-hidden="true">
+        <div class="t"><span>Nouvelle commande</span><span class="mono">K7P2</span></div>
+        <p>2 × Pain au lait, 1 × Gâteau chocolat · Total 28 000 FC · Grâce M., Himbi</p>
       </div>
     </div>
   </div>
 
   <section>
     <div class="conteneur">
-      <h2>Tout ce qu'il faut pour vendre, rien de plus.</h2>
-      <div class="benefices">
-        <div class="benefice">
-          <span class="n">01</span>
-          <h3>Prête en 2 minutes</h3>
-          <p>Le nom, votre numéro WhatsApp, vos produits et leurs prix. Votre lien est prêt à partager.</p>
-        </div>
-        <div class="benefice">
-          <span class="n">02</span>
-          <h3>Des commandes sans erreur</h3>
-          <p>Chaque commande arrive sur WhatsApp avec un numéro, le détail des articles et un total juste.</p>
-        </div>
-        <div class="benefice">
-          <span class="n">03</span>
-          <h3>Votre argent reste à vous</h3>
-          <p>Vos clients vous paient directement, comme d'habitude. Dukaa ne touche jamais à leur argent.</p>
-        </div>
+      <h2>Comment ça marche</h2>
+      <ol class="etapes">
+        <li><span class="n">1</span><div><h3>Créez votre boutique</h3><p>Le nom, votre numéro WhatsApp et votre devise. C'est prêt en 2 minutes.</p></div></li>
+        <li><span class="n">2</span><div><h3>Ajoutez vos produits</h3><p>Une photo, un nom, un prix. Choisissez les couleurs de votre boutique.</p></div></li>
+        <li><span class="n">3</span><div><h3>Partagez votre lien</h3><p>Sur WhatsApp, Facebook, ou en QR code au comptoir. Les commandes arrivent sur votre téléphone.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="conteneur">
+      <div class="argent">
+        <div class="trait"></div>
+        <h2>On ne touche jamais votre argent.</h2>
+        <p>Vos clients vous paient directement, comme d'habitude : en espèces, par Mobile Money ou à la livraison. Dukaa ne prend aucune commission sur vos ventes.</p>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="conteneur prix-zone">
-      <h2>Un seul prix, simple.</h2>
+    <div class="conteneur duo">
+      <h2>Un seul prix, sans surprise.</h2>
       <div class="prix">
-        <div class="montant">10 $ <small>par mois</small></div>
+        <div class="montant-gros">10 $ <small>par mois</small></div>
+        <span class="essai">14 jours gratuits pour essayer</span>
         <ul>
-          <li>Boutique en ligne à votre nom et à vos couleurs</li>
-          <li>Commandes illimitées sur WhatsApp</li>
+          <li>Boutique à votre nom et à vos couleurs</li>
+          <li>Commandes illimitées, reçues sur WhatsApp</li>
           <li>Tableau de bord : commandes, ventes, produits</li>
-          <li>Aucune commission sur vos ventes</li>
+          <li>QR code à imprimer pour votre comptoir</li>
         </ul>
-        <a class="btn" href="/app.html#inscription">Créer ma boutique</a>
-        <p class="note-prix">Essai gratuit de 14 jours, puis 10 $ par mois.</p>
+        <a class="btn plein" href="/app.html#inscription">Créer ma boutique</a>
+        <p class="sous">Pas de carte bancaire. Vous payez seulement si vous continuez.</p>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="conteneur duo">
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details><summary>Mes clients doivent-ils installer une application ?</summary><p>Non. Ils ouvrent votre lien dans leur navigateur, choisissent, et la commande part sur WhatsApp.</p></details>
+        <details><summary>Comment mes clients me paient-ils ?</summary><p>Comme vous voulez : espèces, Mobile Money, à la livraison. L'argent va directement chez vous.</p></details>
+        <details><summary>Est-ce que je peux changer mes prix ?</summary><p>Oui, à tout moment depuis votre téléphone. Le total d'une commande est toujours calculé avec vos prix du moment.</p></details>
+        <details><summary>Que se passe-t-il après les 14 jours ?</summary><p>Vous payez 10 $ par mois pour continuer. Sinon, votre boutique ne prend plus de commandes. Rien n'est prélevé automatiquement.</p></details>
+        <details><summary>Quelles devises sont possibles ?</summary><p>Franc congolais, dollar, franc CFA, shilling, franc rwandais ou burundais, naira, cedi.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin">
+    <div class="conteneur">
+      <h2>Votre boutique peut prendre ses premières commandes aujourd'hui.</h2>
+      <a class="btn" href="/app.html#inscription">Créer ma boutique</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="conteneur">Dukaa · « boutique » en swahili</div>
+  <div class="conteneur">
+    <a class="marque" href="/" style="font-size:17px"><img data-logo src="/logo.png" alt="" style="width:24px;height:24px">dukaa</a>
+    <span>« Boutique » en swahili</span>
+  </div>
 </footer>
+<script src="/commun.js"></script>
 </body>
 </html>

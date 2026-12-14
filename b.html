@@ -4,72 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boutique · Dukaa</title>
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/commun.css">
 <style>
-  :root{
-    --fond:#F7F6F2; --carte:#FFFFFF; --encre:#15171A; --texte:#2B2D31; --doux:#6B6B66; --ligne:#E4E2DC;
-    --action:#1F5F4A; --sur-action:#FFFFFF; --erreur:#B42318; --rayon:12px;
-  }
-  body.sombre{
-    --fond:#111312; --carte:#1A1D1B; --encre:#F2F3F0; --texte:#DADCD7; --doux:#9A9D97; --ligne:#2B2F2C;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--fond);color:var(--texte);line-height:1.5;font-size:16px;min-height:100vh;padding-bottom:110px}
-  button,input,textarea{font:inherit;color:inherit}
+  body{padding-bottom:110px;--fond:var(--sable);--carte:#fff;background:var(--fond)}
+  body.sombre{--fond:#14110F;--carte:#201C19;--encre:#F6F1E9;--texte:#E2DBD0;--doux:#A39A8F;--ligne:#352F2A}
+  body.sombre input,body.sombre textarea{background:var(--carte);color:var(--encre)}
   .conteneur{max-width:640px;margin:0 auto;padding:0 20px}
-  [hidden]{display:none !important}
 
-  .entete{padding:36px 0 24px;border-bottom:1px solid var(--ligne)}
-  .pastille{width:48px;height:48px;border-radius:14px;background:var(--action);color:var(--sur-action);display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:18px}
-  h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;color:var(--encre)}
+  .entete{padding:32px 0 20px}
+  .logo-b{width:56px;height:56px;border-radius:14px;background:var(--action);color:var(--sur-action);display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:16px;overflow:hidden;border:1px solid var(--ligne)}
+  .logo-b img{width:100%;height:100%;object-fit:cover}
+  .entete h1{font-size:30px}
   .ville{color:var(--doux);margin-top:6px;font-size:15px}
-  .desc{margin-top:14px;color:var(--texte);white-space:pre-line}
+  .desc{margin-top:12px;white-space:pre-line}
+  .ferme{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--safran-pale);color:#6B4300;font-size:15px;border:1px solid #F3D9A8}
 
-  .catalogue{list-style:none;padding:8px 0}
-  .produit{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--ligne)}
-  .produit .nom{font-weight:600;color:var(--encre)}
-  .produit .prix{color:var(--doux);font-variant-numeric:tabular-nums;margin-top:2px}
-  .compteur{display:flex;align-items:center;gap:4px;flex-shrink:0}
+  .cats{position:sticky;top:0;z-index:5;background:var(--fond);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 20px;margin:0 -20px;border-bottom:1px solid var(--ligne)}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ligne);background:var(--carte);font-weight:600;font-size:15px;cursor:pointer;color:var(--encre)}
+  .cats button[aria-pressed="true"]{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+
+  .groupe h2{font-size:18px;margin:24px 0 4px}
+  .catalogue{list-style:none}
+  .produit{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ligne)}
+  .produit .photo{width:76px;height:76px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--ligne)}
+  .produit .info{flex:1;min-width:0}
+  .produit .nom{font-weight:600;color:var(--encre);word-break:break-word}
+  .produit .d{color:var(--doux);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .produit .prix{color:var(--encre);margin-top:4px;font-weight:600}
+  .compteur{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
   .compteur button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);cursor:pointer;font-size:22px;line-height:1;display:grid;place-items:center;color:var(--encre)}
   .compteur button.plus{background:var(--action);border-color:var(--action);color:var(--sur-action)}
-  .compteur button:disabled{opacity:.35;cursor:default}
-  .compteur .qte{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+  .compteur button:disabled{opacity:.3;cursor:default}
+  .compteur .qte{font-weight:700;min-height:20px;font-size:15px}
   .vide{color:var(--doux);padding:40px 0;text-align:center}
 
   .barre-panier{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--ligne)}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:var(--rayon);background:var(--action);color:var(--sur-action);font-weight:600;font-size:17px;cursor:pointer;text-decoration:none;padding:0 20px}
-  .btn:disabled{opacity:.6;cursor:wait}
-  .btn.secondaire{background:transparent;color:var(--encre);border:1px solid var(--ligne)}
-  .btn .sep{opacity:.6}
-  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+  .barre-panier .btn{width:100%;max-width:600px;margin:0 auto;display:flex;min-height:54px;font-size:17px;justify-content:space-between}
 
-  .panneau{padding:24px 0 8px}
-  .retour{background:none;border:0;color:var(--doux);min-height:44px;cursor:pointer;padding:0;font-weight:500}
-  h2{font-size:24px;letter-spacing:-.02em;color:var(--encre);margin:6px 0 18px}
+  .panneau{padding:20px 0 8px}
+  .panneau h2{font-size:24px;margin:6px 0 16px}
   .lignes{list-style:none;border-top:1px solid var(--ligne)}
   .lignes li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ligne)}
-  .lignes .m{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .total{display:flex;justify-content:space-between;font-weight:700;font-size:19px;color:var(--encre);padding:16px 0 28px}
-  label{display:block;font-weight:600;color:var(--encre);margin:0 0 6px;font-size:15px}
-  label small{font-weight:400;color:var(--doux)}
-  .champ{margin-bottom:16px}
-  input,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--ligne);border-radius:10px;background:var(--carte);font-size:16px}
-  textarea{min-height:84px;resize:vertical}
-  .erreur{color:var(--erreur);font-size:15px;margin:4px 0 14px}
-  body.sombre .erreur{color:#F97066}
+  .total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;color:var(--encre);padding:16px 0 24px}
   .rassure{color:var(--doux);font-size:14px;text-align:center;margin-top:12px}
+  body.sombre .erreur{color:#F97066}
 
   .confirmation{padding:56px 0;text-align:center}
-  .confirmation .num{font-size:44px;font-weight:700;letter-spacing:.06em;color:var(--encre);font-variant-numeric:tabular-nums;margin:10px 0}
+  .confirmation .num{font-family:var(--mono);font-size:44px;font-weight:500;letter-spacing:.08em;color:var(--encre);margin:8px 0 14px}
   .confirmation p{color:var(--doux);max-width:34ch;margin:0 auto 24px}
 
-  .pied{text-align:center;color:var(--doux);font-size:13px;padding:32px 0 8px}
-  .pied a{color:var(--doux)}
-  .chargement{padding:80px 0;text-align:center;color:var(--doux)}
+  .pied{text-align:center;color:var(--doux);font-size:13px;padding:36px 0 8px}
+  .pied a{display:inline-flex;align-items:center;gap:6px;color:var(--doux);text-decoration:none;min-height:44px;font-weight:600}
+  .pied img{width:20px;height:20px;object-fit:contain}
+  .chargement{padding:96px 0;text-align:center;color:var(--doux)}
 </style>
 </head>
 <body>
@@ -78,22 +71,24 @@
 
   <div id="introuvable" class="chargement" hidden>
     <h1>Boutique introuvable</h1>
-    <p style="margin-top:10px">Vérifiez le lien que l'on vous a envoyé.</p>
+    <p style="margin-top:10px">Vérifiez le lien qu'on vous a envoyé.</p>
   </div>
 
   <div id="vue-catalogue" hidden>
     <header class="entete">
-      <div class="pastille" id="pastille"></div>
+      <div class="logo-b" id="b-logo"></div>
       <h1 id="b-nom"></h1>
       <p class="ville" id="b-ville" hidden></p>
       <p class="desc" id="b-desc" hidden></p>
+      <p class="ferme" id="b-ferme" hidden>Cette boutique ne prend pas de commandes en ligne pour le moment. Contactez-la directement.</p>
     </header>
-    <ul class="catalogue" id="catalogue"></ul>
+    <nav class="cats" id="cats" hidden aria-label="Catégories"></nav>
+    <div id="catalogue"></div>
     <p class="vide" id="catalogue-vide" hidden>Aucun produit pour le moment.</p>
   </div>
 
   <div id="vue-panier" class="panneau" hidden>
-    <button class="retour" type="button" id="btn-retour">← Continuer mes achats</button>
+    <button class="lien" type="button" id="btn-retour">← Continuer mes achats</button>
     <h2>Votre commande</h2>
     <ul class="lignes" id="lignes"></ul>
     <div class="total"><span>Total</span><span id="total-panier"></span></div>
@@ -101,22 +96,22 @@
     <form id="form-commande" novalidate>
       <div class="champ">
         <label for="c-nom">Votre nom</label>
-        <input id="c-nom" name="nom" autocomplete="name" maxlength="80" required>
+        <input id="c-nom" autocomplete="name" maxlength="80" required>
       </div>
       <div class="champ">
         <label for="c-tel">Votre téléphone</label>
-        <input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="+243 ...">
+        <input id="c-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="+243 ...">
       </div>
       <div class="champ">
         <label for="c-adresse">Adresse de livraison <small>(facultatif)</small></label>
-        <input id="c-adresse" name="adresse" autocomplete="street-address" maxlength="200">
+        <input id="c-adresse" autocomplete="street-address" maxlength="200" placeholder="Quartier, avenue, numéro">
       </div>
       <div class="champ">
-        <label for="c-note">Note pour le commerçant <small>(facultatif)</small></label>
-        <textarea id="c-note" name="note" maxlength="500"></textarea>
+        <label for="c-note">Note <small>(facultatif)</small></label>
+        <textarea id="c-note" maxlength="500"></textarea>
       </div>
       <p class="erreur" id="erreur" role="alert" hidden></p>
-      <button class="btn" type="submit" id="btn-commander">Commander sur WhatsApp</button>
+      <button class="btn plein" type="submit" id="btn-commander">Commander sur WhatsApp</button>
       <p class="rassure">Vous payez directement le commerçant.</p>
     </form>
   </div>
@@ -124,13 +119,13 @@
   <div id="vue-confirmation" class="confirmation" hidden>
     <p style="margin:0">Commande envoyée</p>
     <div class="num" id="conf-num"></div>
-    <p id="conf-texte">Si WhatsApp ne s'est pas ouvert, touchez le bouton ci-dessous.</p>
-    <a class="btn" id="conf-wa" href="#" rel="noopener">Ouvrir WhatsApp</a>
+    <p>Si WhatsApp ne s'est pas ouvert, touchez le bouton ci-dessous.</p>
+    <a class="btn plein" id="conf-wa" href="#" rel="noopener">Ouvrir WhatsApp</a>
     <div style="height:12px"></div>
-    <button class="btn secondaire" type="button" id="btn-nouvelle">Nouvelle commande</button>
+    <button class="btn plein secondaire" type="button" id="btn-nouvelle">Nouvelle commande</button>
   </div>
 
-  <p class="pied" id="pied" hidden>Boutique propulsée par <a href="/">Dukaa</a></p>
+  <p class="pied" id="pied" hidden><a href="/">Propulsé par <img data-logo src="/logo.png" alt="">dukaa</a></p>
 </main>
 
 <div class="barre-panier" id="barre-panier" hidden>
@@ -140,62 +135,36 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
         integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
         crossorigin="anonymous"></script>
+<script src="/commun.js"></script>
 <script>
 "use strict";
-// Clé PUBLIQUE uniquement (jamais la clé secrète ici).
-const SUPABASE_URL = "https://kljwtapxpmpbtmjbcolr.supabase.co";
-const SUPABASE_CLE_PUBLIQUE = "sb_publishable_DMOypztJUjqitaDG18nMqQ_ENgTK28z";
 const DELAI_MAX_MS = 5000;
-
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CLE_PUBLIQUE, {
+const sb = window.supabase.createClient(DUKAA.SUPABASE_URL, DUKAA.SUPABASE_CLE_PUBLIQUE, {
   auth: { persistSession: false, autoRefreshToken: false }
 });
-
 const $ = (id) => document.getElementById(id);
-const etat = { boutique: null, produits: [], panier: {} }; // panier : { idProduit: quantité }
+const etat = { boutique: null, produits: [], panier: {}, categorie: null, ouverte: true };
 
-// ---------- Outils ----------
-function montant(n, devise) {
-  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(n) + " " + devise;
-}
-function el(tag, attrs, ...enfants) {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (k === "class") e.className = v;
-    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
-    else e.setAttribute(k, v);
-  }
-  for (const c of enfants) if (c != null) e.append(c); // append() traite le texte comme du texte : pas d'injection HTML
-  return e;
-}
 function lireSlug() {
   const m = location.pathname.match(/^\/b\/([a-z0-9-]{3,30})\/?$/);
-  if (m) return m[1];
-  return (new URLSearchParams(location.search).get("s") || "").toLowerCase();
+  return m ? m[1] : (new URLSearchParams(location.search).get("s") || "").toLowerCase();
 }
-function couleurTexteSur(hex) {
-  const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
-  const lin = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-  return L > 0.45 ? "#15171A" : "#FFFFFF";
-}
-function cleStockage() { return "dukaa_panier_" + etat.boutique.slug; }
-function sauverPanier() { try { localStorage.setItem(cleStockage(), JSON.stringify(etat.panier)); } catch (e) {} }
-function chargerPanier() {
+const m = (n) => montant(n, etat.boutique.devise);
+function cle() { return "dukaa_panier_" + etat.boutique.slug; }
+function sauver() { try { localStorage.setItem(cle(), JSON.stringify(etat.panier)); } catch (e) {} }
+function restaurer() {
   try {
-    const p = JSON.parse(localStorage.getItem(cleStockage()) || "{}");
-    for (const [id, q] of Object.entries(p)) {
+    const p = JSON.parse(localStorage.getItem(cle()) || "{}");
+    for (const [id, q] of Object.entries(p))
       if (etat.produits.some((x) => x.id === id) && Number.isInteger(q) && q > 0 && q <= 100) etat.panier[id] = q;
-    }
   } catch (e) {}
 }
-function lignesPanier() {
-  return etat.produits
-    .filter((p) => etat.panier[p.id] > 0)
-    .map((p) => ({ id: p.id, nom: p.nom, prix: p.prix, qte: etat.panier[p.id], sous_total: p.prix * etat.panier[p.id] }));
+function lignes() {
+  return etat.produits.filter((p) => etat.panier[p.id] > 0)
+    .map((p) => ({ id: p.id, nom: p.nom, qte: etat.panier[p.id], sous_total: p.prix * etat.panier[p.id] }));
 }
-function totalLocal() { return lignesPanier().reduce((s, l) => s + l.sous_total, 0); }
-function nbArticles() { return Object.values(etat.panier).reduce((s, q) => s + q, 0); }
+const totalLocal = () => lignes().reduce((s, l) => s + l.sous_total, 0);
+const nbArticles = () => Object.values(etat.panier).reduce((s, q) => s + q, 0);
 
 function afficher(vue) {
   for (const v of ["vue-catalogue", "vue-panier", "vue-confirmation"]) $(v).hidden = v !== vue;
@@ -207,206 +176,169 @@ function afficher(vue) {
 async function demarrer() {
   const slug = lireSlug();
   if (!slug) return introuvable();
-
-  const { data: b, error } = await sb
-    .from("boutiques")
-    .select("id, slug, nom, whatsapp, devise, description, ville, theme_couleur, theme_mode")
-    .eq("slug", slug)
-    .maybeSingle();
+  const { data: b, error } = await sb.from("boutiques")
+    .select("id, slug, nom, whatsapp, devise, description, ville, logo_url, theme_couleur, theme_mode, essai_jusqu_au, paye_jusqu_au")
+    .eq("slug", slug).maybeSingle();
   if (error || !b) return introuvable();
   etat.boutique = b;
+  const maintenant = new Date();
+  etat.ouverte = new Date(b.essai_jusqu_au) > maintenant || (b.paye_jusqu_au && new Date(b.paye_jusqu_au) > maintenant);
 
-  const { data: produits } = await sb
-    .from("produits")
-    .select("id, nom, prix")
-    .eq("boutique_id", b.id)
-    .eq("actif", true)
-    .order("ordre", { ascending: true })
-    .order("created_at", { ascending: true });
+  const { data: produits } = await sb.from("produits")
+    .select("id, nom, description, prix, photo_url, categorie")
+    .eq("boutique_id", b.id).eq("actif", true)
+    .order("ordre", { ascending: true }).order("created_at", { ascending: true });
   etat.produits = produits || [];
 
-  // Thème du commerçant
-  document.documentElement.style.setProperty("--action", b.theme_couleur);
-  document.documentElement.style.setProperty("--sur-action", couleurTexteSur(b.theme_couleur));
+  const racine = document.documentElement.style;
+  racine.setProperty("--action", b.theme_couleur);
+  racine.setProperty("--sur-action", couleurTexteSur(b.theme_couleur));
   if (b.theme_mode === "sombre") document.body.classList.add("sombre");
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", b.theme_mode === "sombre" ? "#111312" : "#F7F6F2");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", b.theme_mode === "sombre" ? "#14110F" : "#F6F1E9");
   document.title = b.nom + " · Commander";
 
-  $("pastille").textContent = b.nom.trim().charAt(0).toUpperCase();
+  const logo = imageSure(b.logo_url);
+  $("b-logo").replaceChildren(logo ? el("img", { src: logo, alt: "" }) : b.nom.trim().charAt(0).toUpperCase());
   $("b-nom").textContent = b.nom;
   if (b.ville) { $("b-ville").textContent = b.ville; $("b-ville").hidden = false; }
   if (b.description) { $("b-desc").textContent = b.description; $("b-desc").hidden = false; }
+  $("b-ferme").hidden = etat.ouverte;
 
-  chargerPanier();
+  restaurer();
+  dessinerCategories();
   dessinerCatalogue();
   $("chargement").hidden = true;
   $("pied").hidden = false;
   afficher("vue-catalogue");
 }
-function introuvable() {
-  $("chargement").hidden = true;
-  $("introuvable").hidden = false;
-}
+function introuvable() { $("chargement").hidden = true; $("introuvable").hidden = false; }
 
 // ---------- Catalogue ----------
+function categories() {
+  return [...new Set(etat.produits.map((p) => (p.categorie || "").trim()).filter(Boolean))];
+}
+function dessinerCategories() {
+  const cats = categories();
+  const nav = $("cats");
+  nav.hidden = cats.length < 2;
+  nav.replaceChildren(...[null, ...cats].map((c) =>
+    el("button", { type: "button", "aria-pressed": String(etat.categorie === c), onclick: () => { etat.categorie = c; dessinerCategories(); dessinerCatalogue(); } }, c || "Tout")
+  ));
+}
+function ligneProduit(p) {
+  const q = etat.panier[p.id] || 0;
+  const photo = imageSure(p.photo_url);
+  const moins = el("button", { type: "button", "aria-label": "Retirer " + p.nom, onclick: () => changer(p.id, -1) }, "−");
+  moins.disabled = q === 0;
+  const plus = el("button", { type: "button", class: "plus", "aria-label": "Ajouter " + p.nom, onclick: () => changer(p.id, +1) }, "+");
+  plus.disabled = q >= 100 || !etat.ouverte;
+  return el("li", { class: "produit" },
+    photo ? el("img", { class: "photo", src: photo, alt: "", loading: "lazy" }) : null,
+    el("div", { class: "info" },
+      el("div", { class: "nom" }, p.nom),
+      p.description ? el("div", { class: "d" }, p.description) : null,
+      el("div", { class: "prix" }, m(p.prix))),
+    el("div", { class: "compteur" }, plus, el("span", { class: "qte", "aria-live": "polite" }, q ? String(q) : ""), q ? moins : null)
+  );
+}
 function dessinerCatalogue() {
-  const ul = $("catalogue");
-  ul.replaceChildren();
+  const zone = $("catalogue");
   $("catalogue-vide").hidden = etat.produits.length > 0;
-  const devise = etat.boutique.devise;
-  for (const p of etat.produits) {
-    const q = etat.panier[p.id] || 0;
-    const moins = el("button", { type: "button", "aria-label": "Retirer " + p.nom, onclick: () => changer(p.id, -1) }, "−");
-    moins.disabled = q === 0;
-    const plus = el("button", { type: "button", class: "plus", "aria-label": "Ajouter " + p.nom, onclick: () => changer(p.id, +1) }, "+");
-    plus.disabled = q >= 100;
-    ul.append(
-      el("li", { class: "produit" },
-        el("div", {}, el("div", { class: "nom" }, p.nom), el("div", { class: "prix" }, montant(p.prix, devise))),
-        el("div", { class: "compteur" }, moins, el("span", { class: "qte", "aria-live": "polite" }, q ? String(q) : ""), plus)
-      )
-    );
+  const cats = categories();
+  if (etat.categorie || cats.length < 2) {
+    const liste = etat.produits.filter((p) => !etat.categorie || (p.categorie || "").trim() === etat.categorie);
+    zone.replaceChildren(el("ul", { class: "catalogue" }, ...liste.map(ligneProduit)));
+    return;
   }
+  const sansCat = etat.produits.filter((p) => !(p.categorie || "").trim());
+  const groupes = cats.map((c) => el("section", { class: "groupe" }, el("h2", {}, c),
+    el("ul", { class: "catalogue" }, ...etat.produits.filter((p) => (p.categorie || "").trim() === c).map(ligneProduit))));
+  if (sansCat.length) groupes.push(el("section", { class: "groupe" }, el("h2", {}, "Autres"), el("ul", { class: "catalogue" }, ...sansCat.map(ligneProduit))));
+  zone.replaceChildren(...groupes);
 }
 function changer(id, delta) {
   const q = Math.max(0, Math.min(100, (etat.panier[id] || 0) + delta));
-  if (q > 0 && !etat.panier[id] && Object.keys(etat.panier).length >= 50) return; // 50 articles différents maximum
+  if (q > 0 && !etat.panier[id] && Object.keys(etat.panier).length >= 50) return;
   if (q === 0) delete etat.panier[id]; else etat.panier[id] = q;
-  sauverPanier();
-  dessinerCatalogue();
-  majBarre();
+  sauver(); dessinerCatalogue(); majBarre();
 }
 function majBarre() {
   const n = nbArticles();
-  const surCatalogue = !$("vue-catalogue").hidden;
-  $("barre-panier").hidden = !(surCatalogue && n > 0);
-  $("btn-panier").replaceChildren(
-    el("span", {}, "Voir la commande"),
-    el("span", { class: "sep" }, "·"),
-    el("span", {}, montant(totalLocal(), etat.boutique ? etat.boutique.devise : ""))
-  );
+  $("barre-panier").hidden = !(!$("vue-catalogue").hidden && n > 0 && etat.ouverte);
+  if (etat.boutique) $("btn-panier").replaceChildren(
+    el("span", {}, "Voir la commande (" + n + ")"), el("span", {}, m(totalLocal())));
 }
 
-// ---------- Panier ----------
+// ---------- Panier et commande ----------
 function dessinerPanier() {
-  const ul = $("lignes");
-  ul.replaceChildren();
-  const devise = etat.boutique.devise;
-  for (const l of lignesPanier()) {
-    ul.append(el("li", {}, el("span", {}, l.qte + " × " + l.nom), el("span", { class: "m" }, montant(l.sous_total, devise))));
-  }
-  $("total-panier").textContent = montant(totalLocal(), devise);
+  $("lignes").replaceChildren(...lignes().map((l) =>
+    el("li", {}, el("span", {}, l.qte + " × " + l.nom), el("span", {}, m(l.sous_total)))));
+  $("total-panier").textContent = m(totalLocal());
 }
-
-function messageWhatsApp(numero, lignes, total, client) {
-  const b = etat.boutique;
-  const t = [];
-  t.push("Bonjour " + b.nom + ",");
-  t.push(numero ? "Nouvelle commande n° " + numero : "Nouvelle commande");
-  t.push("");
-  for (const l of lignes) t.push(l.qte + " × " + l.nom + " : " + montant(l.sous_total, b.devise));
-  t.push("");
-  t.push("Total : " + montant(total, b.devise));
-  t.push("");
-  t.push("Nom : " + client.nom);
-  t.push("Téléphone : " + client.tel);
-  if (client.adresse) t.push("Adresse : " + client.adresse);
-  if (client.note) t.push("Note : " + client.note);
+function message(numero, lgs, total, c) {
+  const t = ["Bonjour " + etat.boutique.nom + ",", numero ? "Nouvelle commande n° " + numero : "Nouvelle commande", ""];
+  for (const l of lgs) t.push(l.qte + " × " + l.nom + " : " + m(l.sous_total));
+  t.push("", "Total : " + m(total), "", "Nom : " + c.nom, "Téléphone : " + c.tel);
+  if (c.adresse) t.push("Adresse : " + c.adresse);
+  if (c.note) t.push("Note : " + c.note);
   return t.join("\n");
 }
-function lienWhatsApp(numeroWa, texte) {
-  return "https://wa.me/" + numeroWa.replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(texte);
-}
-function avecDelai(promesse, ms) {
-  return Promise.race([promesse, new Promise((_, rej) => setTimeout(() => rej(new Error("delai")), ms))]);
-}
+function avecDelai(p, ms) { return Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("delai")), ms))]); }
 
 async function commander(ev) {
   ev.preventDefault();
-  const client = {
-    nom: $("c-nom").value.trim(),
-    tel: $("c-tel").value.trim(),
-    adresse: $("c-adresse").value.trim(),
-    note: $("c-note").value.trim()
-  };
-  const err = $("erreur");
-  err.hidden = true;
-  if (!client.nom) { err.textContent = "Indiquez votre nom."; err.hidden = false; $("c-nom").focus(); return; }
-  if (client.tel.replace(/[^0-9]/g, "").length < 6) { err.textContent = "Indiquez un numéro de téléphone valide."; err.hidden = false; $("c-tel").focus(); return; }
-  const lignes = lignesPanier();
-  if (lignes.length === 0) { afficher("vue-catalogue"); return; }
+  const c = { nom: $("c-nom").value.trim(), tel: $("c-tel").value.trim(), adresse: $("c-adresse").value.trim(), note: $("c-note").value.trim() };
+  const err = $("erreur"); err.hidden = true;
+  if (!c.nom) { err.textContent = "Écrivez votre nom."; err.hidden = false; return $("c-nom").focus(); }
+  if (c.tel.replace(/[^0-9]/g, "").length < 6) { err.textContent = "Écrivez un numéro de téléphone valide."; err.hidden = false; return $("c-tel").focus(); }
+  const lgs = lignes();
+  if (!lgs.length) return afficher("vue-catalogue");
 
-  const btn = $("btn-commander");
-  btn.disabled = true;
-  btn.textContent = "Envoi…";
-
-  let numero = null, total = totalLocal(), lignesFinales = lignes, numeroWa = etat.boutique.whatsapp;
+  const btn = $("btn-commander"); btn.disabled = true; btn.textContent = "Envoi…";
+  let numero = null, total = totalLocal(), numeroWa = etat.boutique.whatsapp;
   try {
-    const { data, error } = await avecDelai(
-      sb.rpc("passer_commande", {
-        p_slug: etat.boutique.slug,
-        p_articles: lignes.map((l) => ({ id: l.id, qte: l.qte })),
-        p_nom: client.nom,
-        p_tel: client.tel,
-        p_note: client.note || null,
-        p_adresse: client.adresse || null
-      }),
-      DELAI_MAX_MS
-    );
+    const { data, error } = await avecDelai(sb.rpc("passer_commande", {
+      p_slug: etat.boutique.slug,
+      p_articles: lgs.map((l) => ({ id: l.id, qte: l.qte })),
+      p_nom: c.nom, p_tel: c.tel, p_adresse: c.adresse || null, p_note: c.note || null
+    }), DELAI_MAX_MS);
     if (error) {
-      // Erreur venue de la base (produit retiré, panier invalide…) : on prévient le client.
       if (error.code && /^(22|P0)/.test(error.code)) {
-        err.textContent = error.message + ". Mettez à jour votre commande.";
-        err.hidden = false;
-        btn.disabled = false;
-        btn.textContent = "Commander sur WhatsApp";
+        // Refus de la base (produit retiré, boutique fermée, trop de commandes…) : on explique au client.
+        err.textContent = error.message + "."; err.hidden = false;
+        btn.disabled = false; btn.textContent = "Commander sur WhatsApp";
         if (/disponible/.test(error.message)) recharger();
         return;
       }
-      throw error; // autre problème (réseau, serveur) : on ouvre WhatsApp quand même
+      throw error;
     }
     const r = Array.isArray(data) ? data[0] : data;
-    numero = r.numero;
-    total = Number(r.total);
-    numeroWa = r.whatsapp || numeroWa;
+    numero = r.numero; total = Number(r.total); numeroWa = r.whatsapp || numeroWa;
   } catch (e) {
-    // La base ne répond pas : on ne perd pas la vente, WhatsApp s'ouvre avec le total calculé ici.
-    numero = null;
+    numero = null; // La base ne répond pas : WhatsApp s'ouvre quand même, on ne perd pas la vente.
   }
-
-  const texte = messageWhatsApp(numero, lignesFinales, total, client);
-  const url = lienWhatsApp(numeroWa, texte);
-
-  etat.panier = {};
-  sauverPanier();
-  $("conf-num").textContent = numero || "";
-  $("conf-num").hidden = !numero;
+  const url = lienWhatsApp(numeroWa, message(numero, lgs, total, c));
+  etat.panier = {}; sauver();
+  $("conf-num").textContent = numero || ""; $("conf-num").hidden = !numero;
   $("conf-wa").setAttribute("href", url);
-  btn.disabled = false;
-  btn.textContent = "Commander sur WhatsApp";
+  btn.disabled = false; btn.textContent = "Commander sur WhatsApp";
   afficher("vue-confirmation");
   window.location.href = url;
 }
-
 async function recharger() {
-  const { data } = await sb.from("produits").select("id, nom, prix")
+  const { data } = await sb.from("produits").select("id, nom, description, prix, photo_url, categorie")
     .eq("boutique_id", etat.boutique.id).eq("actif", true)
     .order("ordre", { ascending: true }).order("created_at", { ascending: true });
-  if (data) {
-    etat.produits = data;
-    for (const id of Object.keys(etat.panier)) if (!data.some((p) => p.id === id)) delete etat.panier[id];
-    sauverPanier();
-    dessinerCatalogue();
-    dessinerPanier();
-  }
+  if (!data) return;
+  etat.produits = data;
+  for (const id of Object.keys(etat.panier)) if (!data.some((p) => p.id === id)) delete etat.panier[id];
+  sauver(); dessinerCategories(); dessinerCatalogue(); dessinerPanier();
 }
 
-// ---------- Événements ----------
 $("btn-panier").addEventListener("click", () => { dessinerPanier(); afficher("vue-panier"); });
 $("btn-retour").addEventListener("click", () => { dessinerCatalogue(); afficher("vue-catalogue"); });
 $("form-commande").addEventListener("submit", commander);
 $("btn-nouvelle").addEventListener("click", () => { $("form-commande").reset(); dessinerCatalogue(); afficher("vue-catalogue"); });
-
 demarrer().catch(introuvable);
 </script>
 </body>

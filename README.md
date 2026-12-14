@@ -9,8 +9,12 @@
 | `index.html` | Page de vente |
 | `app.html` | Espace commerçant : connexion, création de boutique, tableau de bord |
 | `b.html` | Vitrine publique, servie à l'adresse `/b/nom-de-la-boutique` |
+| `commun.css`, `commun.js` | Couleurs, polices, réglages et outils partagés (clé publique seulement) |
+| `vendor/qrcode.js` | Générateur de QR code (MIT, Kazuhiko Arase) |
+| `logo.png` | Logo Dukaa (panier tressé), à ajouter tel quel |
 | `vercel.json` | Réécriture `/b/:slug` vers `b.html` et en-têtes de sécurité |
-| `supabase/migrations/0001_dukaa.sql` | Base de données et règles de sécurité (relançable) |
+| `supabase/migrations/0001_dukaa.sql` | Base v1 et règles de sécurité (relançable) |
+| `supabase/migrations/0002_dukaa_v2.sql` | Photos, catégories, logo, Storage, Realtime, limites (relançable) |
 
 ## Pile
 
