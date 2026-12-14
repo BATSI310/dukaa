@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace commerçant · Dukaa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --encre:#15171A; --texte:#2B2D31; --doux:#6B6B66; --ligne:#E4E2DC;
+    --papier:#F7F6F2; --carte:#FFFFFF; --action:#1F5F4A; --action-fonce:#174A39; --action-pale:#E8F1ED;
+    --erreur:#B42318; --rayon:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--papier);color:var(--texte);line-height:1.5;font-size:16px;min-height:100vh}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none !important}
+  .conteneur{max-width:760px;margin:0 auto;padding:0 20px}
+  .etroit{max-width:420px}
+  a{color:var(--action)}
+
+  /* Boutons et champs */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:var(--rayon);background:var(--action);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s}
+  .btn:hover{background:var(--action-fonce)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.plein{width:100%;min-height:52px}
+  .btn.secondaire{background:var(--carte);color:var(--encre);border:1px solid var(--ligne)}
+  .btn.secondaire:hover{background:var(--papier)}
+  .btn.petit{min-height:44px;padding:0 14px;font-size:15px}
+  .btn.danger{background:var(--carte);color:var(--erreur);border:1px solid var(--ligne)}
+  .lien{background:none;border:0;color:var(--action);font-weight:600;cursor:pointer;min-height:44px;padding:0}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+  label{display:block;font-weight:600;color:var(--encre);margin-bottom:6px;font-size:15px}
+  label small,.aide{font-weight:400;color:var(--doux);font-size:14px}
+  .aide{margin-top:6px}
+  .champ{margin-bottom:18px}
+  input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--ligne);border-radius:10px;background:var(--carte);font-size:16px}
+  textarea{min-height:96px;resize:vertical}
+  .prefixe{display:flex;align-items:center;border:1px solid var(--ligne);border-radius:10px;background:var(--carte);overflow:hidden}
+  .prefixe span{padding:0 0 0 14px;color:var(--doux);white-space:nowrap;font-size:15px}
+  .prefixe input{border:0;padding-left:2px;min-width:0}
+  .prefixe:focus-within{outline:3px solid var(--action);outline-offset:2px}
+  .prefixe input:focus-visible{outline:none}
+  .erreur{color:var(--erreur);font-size:15px;margin:0 0 14px}
+  .ok{color:var(--action);font-size:15px;margin:0 0 14px}
+
+  /* Pages d'accueil (connexion, assistant) */
+  .haut{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--encre);text-decoration:none}
+  .logo span{color:var(--action)}
+  .bloc{padding:28px 0 64px}
+  h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;color:var(--encre);margin-bottom:8px}
+  .intro{color:var(--doux);margin-bottom:28px}
+  .onglets-auth{display:grid;grid-template-columns:1fr 1fr;background:#ECEAE4;border-radius:12px;padding:4px;margin-bottom:24px}
+  .onglets-auth button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:600;color:var(--doux);cursor:pointer}
+  .onglets-auth button[aria-selected="true"]{background:var(--carte);color:var(--encre);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .etape{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--action);margin-bottom:12px}
+
+  /* Tableau de bord */
+  .entete-tb{background:var(--papier);border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:20}
+  .entete-tb .haut{height:60px}
+  .nom-boutique{font-weight:700;color:var(--encre);font-size:18px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+  .onglets{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .onglets::-webkit-scrollbar{display:none}
+  .onglets button{flex-shrink:0;min-height:46px;padding:0 12px;border:0;background:none;color:var(--doux);font-weight:600;cursor:pointer;border-bottom:2px solid transparent;position:relative}
+  .onglets button[aria-selected="true"]{color:var(--encre);border-bottom-color:var(--action)}
+  .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--action);color:#fff;font-size:12px;margin-left:6px;font-variant-numeric:tabular-nums}
+  .vue{padding:24px 0 72px}
+  h2{font-size:22px;letter-spacing:-.02em;color:var(--encre);margin-bottom:16px}
+  h3{font-size:17px;color:var(--encre);margin-bottom:10px}
+  .carte{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:20px;margin-bottom:16px}
+  .bandeau{border-radius:12px;padding:14px 16px;margin-bottom:16px;background:var(--action-pale);color:var(--encre);font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bandeau.alerte{background:#FEF3F2;color:#7A271A}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .stat{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:16px}
+  .stat .lib{font-size:14px;color:var(--doux)}
+  .stat .val{font-size:24px;font-weight:700;color:var(--encre);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.15;word-break:break-word}
+  .graphe{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:140px;margin-top:8px}
+  .graphe .col{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end}
+  .graphe .barre{width:100%;max-width:36px;background:var(--action);border-radius:6px 6px 2px 2px;flex:none}
+  .graphe .barre.zero{background:var(--ligne)}
+  .graphe .jour{font-size:12px;color:var(--doux)}
+
+  .lien-boutique{display:flex;align-items:center;gap:10px;background:var(--papier);border:1px solid var(--ligne);border-radius:10px;padding:12px 14px;font-size:15px;word-break:break-all;color:var(--encre);margin-bottom:12px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .actions .btn{flex:1 1 140px}
+
+  .filtres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding-bottom:2px}
+  .filtres::-webkit-scrollbar{display:none}
+  .filtres button{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ligne);background:var(--carte);font-weight:500;font-size:15px;cursor:pointer}
+  .filtres button[aria-pressed="true"]{background:var(--encre);color:#fff;border-color:var(--encre)}
+
+  .commande .tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .commande .num{font-weight:700;font-size:18px;color:var(--encre);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .commande .quand{color:var(--doux);font-size:14px}
+  .commande .client{color:var(--encre);font-weight:600}
+  .commande .contact{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin:2px 0 8px}
+  .commande .contact a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+  .commande .infos{font-size:15px;color:var(--texte);margin-bottom:8px;white-space:pre-line}
+  .commande ul{list-style:none;border-top:1px solid var(--ligne);margin-top:8px}
+  .commande li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+  .commande .m{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .commande .total{display:flex;justify-content:space-between;font-weight:700;color:var(--encre);padding:10px 0 14px}
+  .statut{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--papier);color:var(--doux);border:1px solid var(--ligne)}
+  .statut.nouvelle{background:var(--action);color:#fff;border-color:var(--action)}
+  .statut.en_preparation{background:#FFF4E5;color:#8A4B00;border-color:#F5D9B0}
+  .statut.livree{background:var(--action-pale);color:var(--action);border-color:#CFE3DA}
+  .statut.annulee{text-decoration:line-through}
+  .vide{color:var(--doux);text-align:center;padding:40px 0}
+
+  .produit{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ligne)}
+  .produit:last-child{border-bottom:0}
+  .produit .nom{font-weight:600;color:var(--encre);word-break:break-word}
+  .produit.masque .nom{color:var(--doux)}
+  .produit .etat{font-size:13px;color:var(--doux)}
+  .produit .edition{grid-column:1 / -1;display:flex;gap:8px}
+  .produit .edition input{flex:1;min-width:0}
+  .ajout{display:grid;gap:10px}
+  @media (min-width:560px){ .ajout{grid-template-columns:2fr 1fr auto;align-items:end} .ajout .champ{margin:0} }
+
+  .couleurs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .couleurs button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .couleurs button[aria-pressed="true"]{border-color:var(--encre);box-shadow:inset 0 0 0 3px var(--carte)}
+  .couleurs input[type=color]{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--ligne);cursor:pointer;min-height:0}
+  .couleurs input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+  .couleurs input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+  .couleurs input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modes button{min-height:48px;border-radius:10px;border:1px solid var(--ligne);background:var(--carte);font-weight:600;cursor:pointer}
+  .modes button[aria-pressed="true"]{border-color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}
+
+  .abo .gros{font-size:40px;font-weight:700;color:var(--encre);letter-spacing:-.03em;line-height:1.1}
+  .abo p{color:var(--doux);margin:6px 0 20px}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--encre);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:50;max-width:calc(100vw - 40px)}
+  .chargement{padding:96px 0;text-align:center;color:var(--doux)}
+  @media (min-width:640px){ .stats{grid-template-columns:repeat(4,1fr)} }
+</style>
+</head>
+<body>
+
+<div id="chargement" class="chargement">Chargement…</div>
+
+<!-- ================= CONNEXION / INSCRIPTION ================= -->
+<div id="vue-auth" hidden>
+  <div class="conteneur etroit">
+    <div class="haut"><a class="logo" href="/">dukaa<span>.</span></a></div>
+    <div class="bloc">
+      <h1 id="auth-titre">Bon retour</h1>
+      <p class="intro" id="auth-intro">Connectez-vous pour gérer votre boutique.</p>
+      <div class="onglets-auth" role="tablist">
+        <button type="button" role="tab" id="tab-connexion" aria-selected="true">Connexion</button>
+        <button type="button" role="tab" id="tab-inscription" aria-selected="false">Créer un compte</button>
+      </div>
+      <form id="form-auth" novalidate>
+        <div class="champ">
+          <label for="a-email">E-mail</label>
+          <input id="a-email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="champ">
+          <label for="a-mdp">Mot de passe <small id="mdp-aide" hidden>(8 caractères minimum)</small></label>
+          <input id="a-mdp" type="password" autocomplete="current-password" minlength="8" required>
+        </div>
+        <p class="erreur" id="auth-erreur" role="alert" hidden></p>
+        <p class="ok" id="auth-ok" role="status" hidden></p>
+        <button class="btn plein" type="submit" id="btn-auth">Se connecter</button>
+      </form>
+      <p style="margin-top:16px"><button class="lien" type="button" id="btn-oubli">Mot de passe oublié ?</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NOUVEAU MOT DE PASSE ================= -->
+<div id="vue-mdp" hidden>
+  <div class="conteneur etroit">
+    <div class="haut"><a class="logo" href="/">dukaa<span>.</span></a></div>
+    <div class="bloc">
+      <h1>Nouveau mot de passe</h1>
+      <p class="intro">Choisissez un mot de passe d'au moins 8 caractères.</p>
+      <form id="form-mdp" novalidate>
+        <div class="champ">
+          <label for="n-mdp">Nouveau mot de passe</label>
+          <input id="n-mdp" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <p class="erreur" id="mdp-erreur" role="alert" hidden></p>
+        <button class="btn plein" type="submit">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ASSISTANT DE CRÉATION ================= -->
+<div id="vue-assistant" hidden>
+  <div class="conteneur etroit">
+    <div class="haut">
+      <a class="logo" href="/">dukaa<span>.</span></a>
+      <button class="lien" type="button" data-deconnexion>Se déconnecter</button>
+    </div>
+    <div class="bloc">
+      <p class="etape">Votre boutique</p>
+      <h1>Créons votre boutique</h1>
+      <p class="intro">Quatre informations, et votre lien est prêt.</p>
+      <form id="form-assistant" novalidate>
+        <div class="champ">
+          <label for="w-nom">Nom de la boutique</label>
+          <input id="w-nom" maxlength="80" required placeholder="Ex. Pâtisserie Mama Neema">
+        </div>
+        <div class="champ">
+          <label for="w-wa">Numéro WhatsApp</label>
+          <input id="w-wa" type="tel" inputmode="tel" required placeholder="+243 81 234 5678">
+          <p class="aide">Avec l'indicatif du pays. Les commandes arriveront sur ce numéro.</p>
+        </div>
+        <div class="champ">
+          <label for="w-devise">Devise</label>
+          <select id="w-devise"></select>
+        </div>
+        <div class="champ">
+          <label for="w-slug">Adresse de votre boutique</label>
+          <div class="prefixe"><span id="w-prefixe"></span><input id="w-slug" maxlength="30" autocapitalize="off" autocomplete="off" spellcheck="false" required></div>
+          <p class="aide" id="w-slug-aide">Lettres minuscules, chiffres et tirets (3 à 30).</p>
+        </div>
+        <p class="erreur" id="w-erreur" role="alert" hidden></p>
+        <button class="btn plein" type="submit" id="btn-creer">Créer ma boutique</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TABLEAU DE BORD ================= -->
+<div id="vue-tableau" hidden>
+  <header class="entete-tb">
+    <div class="conteneur">
+      <div class="haut">
+        <span class="nom-boutique" id="t-nom"></span>
+        <button class="lien" type="button" data-deconnexion>Se déconnecter</button>
+      </div>
+      <nav class="onglets" role="tablist" id="onglets">
+        <button type="button" role="tab" data-onglet="accueil" aria-selected="true">Vue d'ensemble</button>
+        <button type="button" role="tab" data-onglet="commandes" aria-selected="false">Commandes<span class="badge" id="badge-nouvelles" hidden></span></button>
+        <button type="button" role="tab" data-onglet="produits" aria-selected="false">Produits</button>
+        <button type="button" role="tab" data-onglet="boutique" aria-selected="false">Ma boutique</button>
+        <button type="button" role="tab" data-onglet="abonnement" aria-selected="false">Abonnement</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <!-- Vue d'ensemble -->
+    <section class="vue" id="o-accueil">
+      <div class="bandeau" id="bandeau-abo" hidden></div>
+      <div class="stats">
+        <div class="stat"><div class="lib">Commandes du jour</div><div class="val" id="s-cmd-jour">0</div></div>
+        <div class="stat"><div class="lib">Ventes du jour</div><div class="val" id="s-ventes-jour">0</div></div>
+        <div class="stat"><div class="lib">Ventes 7 jours</div><div class="val" id="s-ventes-7">0</div></div>
+        <div class="stat"><div class="lib">Panier moyen</div><div class="val" id="s-panier">0</div></div>
+      </div>
+      <div class="carte">
+        <h3>Ventes des 7 derniers jours</h3>
+        <div class="graphe" id="graphe" aria-label="Ventes par jour sur 7 jours"></div>
+      </div>
+      <div class="carte">
+        <h3>Le lien de votre boutique</h3>
+        <div class="lien-boutique" id="lien-boutique-1"></div>
+        <div class="actions">
+          <button class="btn" type="button" data-copier>Copier</button>
+          <a class="btn secondaire" data-partager href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commandes -->
+    <section class="vue" id="o-commandes" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0">Commandes</h2>
+        <button class="btn secondaire petit" type="button" id="btn-actualiser">Actualiser</button>
+      </div>
+      <div class="filtres" id="filtres">
+        <button type="button" data-filtre="nouvelle" aria-pressed="true">Nouvelles</button>
+        <button type="button" data-filtre="en_preparation" aria-pressed="false">En préparation</button>
+        <button type="button" data-filtre="livree" aria-pressed="false">Livrées</button>
+        <button type="button" data-filtre="annulee" aria-pressed="false">Annulées</button>
+        <button type="button" data-filtre="toutes" aria-pressed="false">Toutes</button>
+      </div>
+      <div id="liste-commandes"></div>
+    </section>
+
+    <!-- Produits -->
+    <section class="vue" id="o-produits" hidden>
+      <h2>Produits</h2>
+      <div class="carte">
+        <h3>Ajouter un produit</h3>
+        <form class="ajout" id="form-produit" novalidate>
+          <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" maxlength="120" required placeholder="Ex. Pain au lait"></div>
+          <div class="champ"><label for="p-prix">Prix <small id="p-devise"></small></label><input id="p-prix" inputmode="numeric" required placeholder="1500"></div>
+          <button class="btn" type="submit">Ajouter</button>
+        </form>
+        <p class="erreur" id="p-erreur" role="alert" hidden style="margin-top:12px"></p>
+      </div>
+      <div class="carte" id="carte-produits">
+        <div id="liste-produits"></div>
+      </div>
+    </section>
+
+    <!-- Ma boutique -->
+    <section class="vue" id="o-boutique" hidden>
+      <h2>Ma boutique</h2>
+      <div class="carte">
+        <h3>Le lien de votre boutique</h3>
+        <div class="lien-boutique" id="lien-boutique-2"></div>
+        <div class="actions">
+          <button class="btn" type="button" data-copier>Copier</button>
+          <a class="btn secondaire" data-partager href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+          <a class="btn secondaire" id="btn-voir" href="#" target="_blank" rel="noopener">Voir ma boutique</a>
+        </div>
+      </div>
+      <form class="carte" id="form-boutique" novalidate>
+        <h3>Informations</h3>
+        <div class="champ"><label for="m-nom">Nom</label><input id="m-nom" maxlength="80" required></div>
+        <div class="champ"><label for="m-wa">Numéro WhatsApp</label><input id="m-wa" type="tel" inputmode="tel" required></div>
+        <div class="champ"><label for="m-devise">Devise</label><select id="m-devise"></select></div>
+        <div class="champ"><label for="m-ville">Ville <small>(facultatif)</small></label><input id="m-ville" maxlength="80"></div>
+        <div class="champ"><label for="m-desc">Description <small>(facultatif, 500 caractères)</small></label><textarea id="m-desc" maxlength="500"></textarea></div>
+
+        <h3 style="margin-top:8px">Apparence</h3>
+        <div class="champ">
+          <label>Couleur</label>
+          <div class="couleurs" id="couleurs"></div>
+        </div>
+        <div class="champ">
+          <label>Mode</label>
+          <div class="modes" id="modes">
+            <button type="button" data-mode="clair" aria-pressed="true">Clair</button>
+            <button type="button" data-mode="sombre" aria-pressed="false">Sombre</button>
+          </div>
+        </div>
+        <p class="erreur" id="m-erreur" role="alert" hidden></p>
+        <button class="btn plein" type="submit" id="btn-enregistrer">Enregistrer</button>
+      </form>
+    </section>
+
+    <!-- Abonnement -->
+    <section class="vue" id="o-abonnement" hidden>
+      <h2>Abonnement</h2>
+      <div class="carte abo">
+        <div class="gros" id="abo-gros"></div>
+        <p id="abo-texte"></p>
+        <button class="btn plein" type="button" id="btn-payer">Payer mon abonnement</button>
+        <p class="aide" style="margin-top:12px">10 $ par mois. Aucune commission sur vos ventes.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+        integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+        crossorigin="anonymous"></script>
+<script>
+"use strict";
+// Clé PUBLIQUE uniquement (jamais la clé secrète ici).
+const SUPABASE_URL = "https://kljwtapxpmpbtmjbcolr.supabase.co";
+const SUPABASE_CLE_PUBLIQUE = "sb_publishable_DMOypztJUjqitaDG18nMqQ_ENgTK28z";
+// Numéro WhatsApp de l'équipe Dukaa qui reçoit les paiements d'abonnement (format +243...).
+const PAIEMENT_WHATSAPP = "";
+
+const DEVISES = [
+  ["CDF", "Franc congolais (CDF)"], ["USD", "Dollar américain (USD)"], ["EUR", "Euro (EUR)"],
+  ["XAF", "Franc CFA BEAC (XAF)"], ["XOF", "Franc CFA BCEAO (XOF)"], ["KES", "Shilling kényan (KES)"],
+  ["RWF", "Franc rwandais (RWF)"], ["UGX", "Shilling ougandais (UGX)"], ["TZS", "Shilling tanzanien (TZS)"],
+  ["BIF", "Franc burundais (BIF)"], ["NGN", "Naira (NGN)"], ["GHS", "Cedi (GHS)"],
+  ["ZAR", "Rand (ZAR)"], ["MAD", "Dirham marocain (MAD)"]
+];
+const COULEURS = ["#1F5F4A", "#1D4E89", "#9A3412", "#7C2D12", "#B4232A", "#4D7C0F", "#0E7490", "#15171A"];
+const STATUTS = { nouvelle: "Nouvelle", en_preparation: "En préparation", livree: "Livrée", annulee: "Annulée" };
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CLE_PUBLIQUE);
+const $ = (id) => document.getElementById(id);
+const etat = { user: null, boutique: null, produits: [], commandes: [], filtre: "nouvelle", modeAuth: "connexion", couleur: COULEURS[0], mode: "clair" };
+
+// ================= OUTILS =================
+function el(tag, attrs, ...enfants) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of enfants) if (c != null) e.append(c); // texte inséré comme texte : pas d'injection HTML
+  return e;
+}
+const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+function montant(n) { return nf.format(n) + " " + (etat.boutique ? etat.boutique.devise : ""); }
+function montre(id, texte) { const p = $(id); p.textContent = texte; p.hidden = !texte; }
+let minuteurToast;
+function toast(texte) {
+  const t = $("toast"); t.textContent = texte; t.hidden = false;
+  clearTimeout(minuteurToast); minuteurToast = setTimeout(() => (t.hidden = true), 2600);
+}
+function normaliserWhatsApp(v) {
+  let s = (v || "").replace(/[\s\-().]/g, "");
+  if (s.startsWith("00")) s = "+" + s.slice(2);
+  return s;
+}
+function whatsappValide(s) { return /^\+[1-9][0-9]{7,14}$/.test(s); }
+function proposerSlug(nom) {
+  return (nom || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30).replace(/-+$/g, "");
+}
+function slugValide(s) { return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && s.length >= 3 && s.length <= 30; }
+function urlBoutique() { return location.origin + "/b/" + etat.boutique.slug; }
+function remplirDevises(select) {
+  select.replaceChildren(...DEVISES.map(([v, l]) => el("option", { value: v }, l)));
+}
+function debutJour(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function joursRestants(dateIso) { return Math.ceil((new Date(dateIso) - new Date()) / 86400000); }
+function heure(iso) {
+  const d = new Date(iso), auj = debutJour(new Date());
+  const h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (d >= auj) return "Aujourd'hui, " + h;
+  if (d >= new Date(auj - 86400000)) return "Hier, " + h;
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ", " + h;
+}
+function messageErreur(e) {
+  const m = (e && e.message) || "";
+  if (/Invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect.";
+  if (/already registered|already been registered/i.test(m)) return "Un compte existe déjà avec cet e-mail. Connectez-vous.";
+  if (/Email not confirmed/i.test(m)) return "Confirmez d'abord votre e-mail (lien reçu dans votre boîte mail).";
+  if (/Password should be at least/i.test(m)) return "Le mot de passe doit contenir au moins 8 caractères.";
+  if (/rate limit|too many/i.test(m)) return "Trop de tentatives. Réessayez dans quelques minutes.";
+  if (/boutiques_slug_key|duplicate key.*slug/i.test(m)) return "Cette adresse est déjà prise. Choisissez-en une autre.";
+  if (/boutiques_proprietaire_key/i.test(m)) return "Ce compte a déjà une boutique.";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "Pas de connexion internet. Réessayez.";
+  return "Une erreur est survenue. Réessayez.";
+}
+async function copier(texte) {
+  try { await navigator.clipboard.writeText(texte); }
+  catch (e) {
+    const t = el("textarea", {}, texte); document.body.append(t); t.select();
+    try { document.execCommand("copy"); } catch (e2) {} t.remove();
+  }
+  toast("Lien copié");
+}
+
+// ================= NAVIGATION =================
+function afficherVue(id) {
+  for (const v of ["chargement", "vue-auth", "vue-mdp", "vue-assistant", "vue-tableau"]) $(v).hidden = v !== id;
+  window.scrollTo(0, 0);
+}
+async function router() {
+  const { data: { session } } = await sb.auth.getSession();
+  etat.user = session ? session.user : null;
+  if (!etat.user) { afficherAuth(location.hash === "#inscription" ? "inscription" : "connexion"); return; }
+
+  const { data: b, error } = await sb.from("boutiques").select("*").eq("proprietaire", etat.user.id).maybeSingle();
+  if (error) { afficherVue("vue-auth"); montre("auth-erreur", messageErreur(error)); return; }
+  if (!b) { ouvrirAssistant(); return; }
+  etat.boutique = b;
+  ouvrirTableau();
+}
+
+// ================= AUTHENTIFICATION =================
+function afficherAuth(mode) {
+  etat.modeAuth = mode;
+  const insc = mode === "inscription";
+  $("tab-connexion").setAttribute("aria-selected", String(!insc));
+  $("tab-inscription").setAttribute("aria-selected", String(insc));
+  $("auth-titre").textContent = insc ? "Créez votre compte" : "Bon retour";
+  $("auth-intro").textContent = insc ? "14 jours gratuits, sans carte bancaire." : "Connectez-vous pour gérer votre boutique.";
+  $("btn-auth").textContent = insc ? "Créer mon compte" : "Se connecter";
+  $("a-mdp").setAttribute("autocomplete", insc ? "new-password" : "current-password");
+  $("mdp-aide").hidden = !insc;
+  $("btn-oubli").parentElement.hidden = insc;
+  montre("auth-erreur", ""); montre("auth-ok", "");
+  afficherVue("vue-auth");
+}
+$("tab-connexion").addEventListener("click", () => afficherAuth("connexion"));
+$("tab-inscription").addEventListener("click", () => afficherAuth("inscription"));
+
+$("form-auth").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  montre("auth-erreur", ""); montre("auth-ok", "");
+  const email = $("a-email").value.trim(), mdp = $("a-mdp").value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return montre("auth-erreur", "Indiquez une adresse e-mail valide.");
+  if (mdp.length < 8) return montre("auth-erreur", "Le mot de passe doit contenir au moins 8 caractères.");
+  const btn = $("btn-auth"); btn.disabled = true;
+  try {
+    if (etat.modeAuth === "inscription") {
+      const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + "/app.html" } });
+      if (error) throw error;
+      if (!data.session) {
+        montre("auth-ok", "Compte créé. Ouvrez le lien reçu par e-mail pour le confirmer, puis connectez-vous.");
+        return;
+      }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password: mdp });
+      if (error) throw error;
+    }
+    await router();
+  } catch (e) {
+    montre("auth-erreur", messageErreur(e));
+  } finally { btn.disabled = false; }
+});
+
+$("btn-oubli").addEventListener("click", async () => {
+  montre("auth-erreur", ""); montre("auth-ok", "");
+  const email = $("a-email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return montre("auth-erreur", "Écrivez d'abord votre e-mail ci-dessus.");
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app.html" });
+  if (error) return montre("auth-erreur", messageErreur(error));
+  montre("auth-ok", "Si un compte existe, un e-mail de réinitialisation vient d'être envoyé.");
+});
+
+$("form-mdp").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const mdp = $("n-mdp").value;
+  if (mdp.length < 8) return montre("mdp-erreur", "8 caractères minimum.");
+  const { error } = await sb.auth.updateUser({ password: mdp });
+  if (error) return montre("mdp-erreur", messageErreur(error));
+  toast("Mot de passe modifié");
+  history.replaceState(null, "", "/app.html");
+  router();
+});
+
+document.querySelectorAll("[data-deconnexion]").forEach((b) => b.addEventListener("click", async () => {
+  await sb.auth.signOut();
+  etat.boutique = null; etat.commandes = []; etat.produits = [];
+  afficherAuth("connexion");
+}));
+
+sb.auth.onAuthStateChange((evenement) => {
+  if (evenement === "PASSWORD_RECOVERY") afficherVue("vue-mdp");
+});
+
+// ================= ASSISTANT =================
+let slugTouche = false;
+function ouvrirAssistant() {
+  remplirDevises($("w-devise"));
+  $("w-devise").value = "CDF";
+  $("w-prefixe").textContent = location.host + "/b/";
+  afficherVue("vue-assistant");
+  $("w-nom").focus();
+}
+$("w-nom").addEventListener("input", () => { if (!slugTouche) $("w-slug").value = proposerSlug($("w-nom").value); });
+$("w-slug").addEventListener("input", () => {
+  slugTouche = true;
+  $("w-slug").value = $("w-slug").value.toLowerCase().replace(/[^a-z0-9-]/g, "");
+});
+$("w-slug").addEventListener("blur", async () => {
+  const s = $("w-slug").value;
+  const aide = $("w-slug-aide");
+  if (!slugValide(s)) { aide.textContent = "Lettres minuscules, chiffres et tirets (3 à 30)."; aide.style.color = ""; return; }
+  const { data } = await sb.from("boutiques").select("id").eq("slug", s).maybeSingle();
+  aide.textContent = data ? "Cette adresse est déjà prise." : "Adresse disponible.";
+  aide.style.color = data ? "var(--erreur)" : "var(--action)";
+});
+$("form-assistant").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  montre("w-erreur", "");
+  const nom = $("w-nom").value.trim();
+  const wa = normaliserWhatsApp($("w-wa").value);
+  const slug = $("w-slug").value.trim();
+  if (!nom) return montre("w-erreur", "Indiquez le nom de votre boutique.");
+  if (!whatsappValide(wa)) return montre("w-erreur", "Numéro WhatsApp invalide. Écrivez-le avec l'indicatif, par exemple +243812345678.");
+  if (!slugValide(slug)) return montre("w-erreur", "Adresse invalide : lettres minuscules, chiffres et tirets, de 3 à 30 caractères.");
+  const btn = $("btn-creer"); btn.disabled = true;
+  const { data, error } = await sb.from("boutiques")
+    .insert({ nom, whatsapp: wa, devise: $("w-devise").value, slug })
+    .select("*").single();
+  btn.disabled = false;
+  if (error) return montre("w-erreur", messageErreur(error));
+  etat.boutique = data;
+  toast("Votre boutique est créée");
+  ouvrirTableau("produits");
+});
+
+// ================= TABLEAU DE BORD =================
+async function ouvrirTableau(onglet) {
+  $("t-nom").textContent = etat.boutique.nom;
+  afficherVue("vue-tableau");
+  majLiens();
+  dessinerAbonnement();
+  changerOnglet(onglet || "accueil");
+  await Promise.all([chargerProduits(), chargerCommandes(), chargerStats()]);
+}
+function changerOnglet(nom) {
+  document.querySelectorAll("#onglets button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.onglet === nom)));
+  for (const o of ["accueil", "commandes", "produits", "boutique", "abonnement"]) $("o-" + o).hidden = o !== nom;
+  if (nom === "boutique") remplirFormBoutique();
+  if (nom === "commandes") chargerCommandes();
+  if (nom === "accueil") chargerStats();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#onglets button").forEach((b) => b.addEventListener("click", () => changerOnglet(b.dataset.onglet)));
+
+function majLiens() {
+  const url = urlBoutique();
+  $("lien-boutique-1").textContent = url;
+  $("lien-boutique-2").textContent = url;
+  $("btn-voir").setAttribute("href", url);
+  const texte = "Commandez chez " + etat.boutique.nom + " directement ici : " + url;
+  document.querySelectorAll("[data-partager]").forEach((a) => a.setAttribute("href", "https://wa.me/?text=" + encodeURIComponent(texte)));
+}
+document.querySelectorAll("[data-copier]").forEach((b) => b.addEventListener("click", () => copier(urlBoutique())));
+
+// ----- Vue d'ensemble -----
+async function chargerStats() {
+  if (!etat.boutique) return;
+  const depuis = debutJour(new Date(Date.now() - 6 * 86400000));
+  const { data, error } = await sb.from("commandes")
+    .select("total, statut, created_at")
+    .eq("boutique_id", etat.boutique.id)
+    .gte("created_at", depuis.toISOString())
+    .limit(5000);
+  if (error) return;
+  const valides = data.filter((c) => c.statut !== "annulee");
+  const auj = debutJour(new Date());
+  const duJour = valides.filter((c) => new Date(c.created_at) >= auj);
+  const total7 = valides.reduce((s, c) => s + Number(c.total), 0);
+  $("s-cmd-jour").textContent = nf.format(duJour.length);
+  $("s-ventes-jour").textContent = montant(duJour.reduce((s, c) => s + Number(c.total), 0));
+  $("s-ventes-7").textContent = montant(total7);
+  $("s-panier").textContent = valides.length ? montant(Math.round(total7 / valides.length)) : "—";
+
+  const jours = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = debutJour(new Date(Date.now() - i * 86400000));
+    const fin = new Date(d.getTime() + 86400000);
+    const somme = valides.filter((c) => { const t = new Date(c.created_at); return t >= d && t < fin; }).reduce((s, c) => s + Number(c.total), 0);
+    jours.push({ d, somme });
+  }
+  const max = Math.max(...jours.map((j) => j.somme), 1);
+  $("graphe").replaceChildren(...jours.map((j) => {
+    const barre = el("div", { class: "barre" + (j.somme ? "" : " zero"), title: montant(j.somme) });
+    barre.style.height = Math.max(3, Math.round((j.somme / max) * 110)) + "px";
+    return el("div", { class: "col" }, barre, el("span", { class: "jour" }, j.d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")));
+  }));
+}
+
+// ----- Commandes -----
+async function chargerCommandes() {
+  if (!etat.boutique) return;
+  let q = sb.from("commandes").select("*").eq("boutique_id", etat.boutique.id).order("created_at", { ascending: false }).limit(100);
+  if (etat.filtre !== "toutes") q = q.eq("statut", etat.filtre);
+  const { data, error } = await q;
+  if (error) { $("liste-commandes").replaceChildren(el("p", { class: "vide" }, messageErreur(error))); return; }
+  etat.commandes = data;
+  dessinerCommandes();
+  const { count } = await sb.from("commandes").select("id", { count: "exact", head: true }).eq("boutique_id", etat.boutique.id).eq("statut", "nouvelle");
+  const badge = $("badge-nouvelles");
+  badge.textContent = count || ""; badge.hidden = !count;
+}
+function dessinerCommandes() {
+  const zone = $("liste-commandes");
+  if (!etat.commandes.length) {
+    zone.replaceChildren(el("p", { class: "vide" }, etat.filtre === "nouvelle" ? "Aucune nouvelle commande." : "Aucune commande ici."));
+    return;
+  }
+  zone.replaceChildren(...etat.commandes.map((c) => {
+    const lignes = Array.isArray(c.articles) ? c.articles : [];
+    const telNum = (c.client_tel || "").replace(/[^0-9+]/g, "");
+    const boutons = ["en_preparation", "livree", "annulee"].filter((s) => s !== c.statut).map((s) =>
+      el("button", { type: "button", class: "btn petit " + (s === "annulee" ? "danger" : s === "livree" ? "" : "secondaire"), onclick: (ev) => changerStatut(c, s, ev.currentTarget) }, STATUTS[s])
+    );
+    const infos = [c.client_adresse ? "Adresse : " + c.client_adresse : null, c.note ? "Note : " + c.note : null].filter(Boolean).join("\n");
+    return el("article", { class: "carte commande" },
+      el("div", { class: "tete" }, el("span", { class: "num" }, c.numero), el("span", { class: "statut " + c.statut }, STATUTS[c.statut])),
+      el("div", { class: "quand" }, heure(c.created_at)),
+      el("div", { class: "client", style: "margin-top:8px" }, c.client_nom),
+      el("div", { class: "contact" },
+        el("a", { href: "tel:" + telNum }, c.client_tel),
+        el("a", { href: "https://wa.me/" + telNum.replace(/[^0-9]/g, ""), target: "_blank", rel: "noopener" }, "WhatsApp")),
+      infos ? el("div", { class: "infos" }, infos) : null,
+      el("ul", {}, ...lignes.map((l) => el("li", {}, el("span", {}, l.qte + " × " + l.nom), el("span", { class: "m" }, montant(l.sous_total))))),
+      el("div", { class: "total" }, el("span", {}, "Total"), el("span", {}, montant(c.total))),
+      el("div", { class: "actions" }, ...boutons)
+    );
+  }));
+}
+async function changerStatut(c, statut, btn) {
+  btn.disabled = true;
+  const { error } = await sb.from("commandes").update({ statut }).eq("id", c.id);
+  if (error) { btn.disabled = false; return toast(messageErreur(error)); }
+  toast("Commande " + c.numero + " : " + STATUTS[statut]);
+  chargerCommandes(); chargerStats();
+}
+document.querySelectorAll("#filtres button").forEach((b) => b.addEventListener("click", () => {
+  etat.filtre = b.dataset.filtre;
+  document.querySelectorAll("#filtres button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  chargerCommandes();
+}));
+$("btn-actualiser").addEventListener("click", () => { chargerCommandes(); toast("Commandes à jour"); });
+setInterval(() => { if (!document.hidden && etat.boutique && !$("vue-tableau").hidden) { chargerCommandes(); chargerStats(); } }, 30000);
+
+// ----- Produits -----
+async function chargerProduits() {
+  const { data, error } = await sb.from("produits").select("*").eq("boutique_id", etat.boutique.id)
+    .order("ordre", { ascending: true }).order("created_at", { ascending: true });
+  if (error) return;
+  etat.produits = data;
+  dessinerProduits();
+}
+function lirePrix(v) {
+  const s = String(v).replace(/[\s  .,]/g, "");
+  if (!/^[0-9]{1,10}$/.test(s)) return null;
+  const n = parseInt(s, 10);
+  return n <= 1000000000 ? n : null;
+}
+function dessinerProduits() {
+  $("p-devise").textContent = "(" + etat.boutique.devise + ", sans virgule)";
+  const zone = $("liste-produits");
+  if (!etat.produits.length) {
+    zone.replaceChildren(el("p", { class: "vide" }, "Ajoutez votre premier produit ci-dessus."));
+    return;
+  }
+  zone.replaceChildren(...etat.produits.map((p) => {
+    const champ = el("input", { inputmode: "numeric", value: String(p.prix), "aria-label": "Prix de " + p.nom });
+    const enregistrer = el("button", { type: "button", class: "btn secondaire petit", onclick: async (ev) => {
+      const prix = lirePrix(champ.value);
+      if (prix === null) return toast("Prix invalide : un nombre entier, sans virgule.");
+      ev.currentTarget.disabled = true;
+      const { error } = await sb.from("produits").update({ prix }).eq("id", p.id);
+      ev.currentTarget.disabled = false;
+      if (error) return toast(messageErreur(error));
+      p.prix = prix; toast("Prix enregistré"); dessinerProduits();
+    } }, "Enregistrer le prix");
+    const basculer = el("button", { type: "button", class: "btn secondaire petit", onclick: async (ev) => {
+      ev.currentTarget.disabled = true;
+      const { error } = await sb.from("produits").update({ actif: !p.actif }).eq("id", p.id);
+      if (error) { ev.currentTarget.disabled = false; return toast(messageErreur(error)); }
+      p.actif = !p.actif; toast(p.actif ? "Produit visible" : "Produit masqué"); dessinerProduits();
+    } }, p.actif ? "Masquer" : "Afficher");
+    return el("div", { class: "produit" + (p.actif ? "" : " masque") },
+      el("div", {}, el("div", { class: "nom" }, p.nom), el("div", { class: "etat" }, (p.actif ? "Visible · " : "Masqué · ") + montant(p.prix))),
+      basculer,
+      el("div", { class: "edition" }, champ, enregistrer)
+    );
+  }));
+}
+$("form-produit").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  montre("p-erreur", "");
+  const nom = $("p-nom").value.trim();
+  const prix = lirePrix($("p-prix").value);
+  if (!nom) return montre("p-erreur", "Indiquez le nom du produit.");
+  if (prix === null) return montre("p-erreur", "Prix invalide : un nombre entier, sans virgule (ex. 1500).");
+  const ordre = etat.produits.reduce((m, p) => Math.max(m, p.ordre), 0) + 1;
+  const { data, error } = await sb.from("produits").insert({ boutique_id: etat.boutique.id, nom, prix, ordre }).select("*").single();
+  if (error) return montre("p-erreur", messageErreur(error));
+  etat.produits.push(data);
+  $("form-produit").reset();
+  $("p-nom").focus();
+  dessinerProduits();
+  toast("Produit ajouté");
+});
+
+// ----- Ma boutique -----
+function remplirFormBoutique() {
+  const b = etat.boutique;
+  remplirDevises($("m-devise"));
+  $("m-nom").value = b.nom; $("m-wa").value = b.whatsapp; $("m-devise").value = b.devise;
+  $("m-ville").value = b.ville || ""; $("m-desc").value = b.description || "";
+  etat.couleur = b.theme_couleur; etat.mode = b.theme_mode;
+  dessinerCouleurs(); dessinerModes();
+  montre("m-erreur", "");
+}
+function dessinerCouleurs() {
+  const zone = $("couleurs");
+  const pastilles = COULEURS.map((c) => {
+    const b = el("button", { type: "button", "aria-label": "Couleur " + c, "aria-pressed": String(c.toLowerCase() === etat.couleur.toLowerCase()), onclick: () => { etat.couleur = c; dessinerCouleurs(); } });
+    b.style.background = c;
+    return b;
+  });
+  const libre = el("input", { type: "color", value: etat.couleur, "aria-label": "Autre couleur", title: "Autre couleur" });
+  libre.addEventListener("input", () => { etat.couleur = libre.value.toUpperCase(); });
+  libre.addEventListener("change", dessinerCouleurs);
+  zone.replaceChildren(...pastilles, libre);
+}
+function dessinerModes() {
+  document.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === etat.mode)));
+}
+document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => { etat.mode = b.dataset.mode; dessinerModes(); }));
+$("form-boutique").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  montre("m-erreur", "");
+  const maj = {
+    nom: $("m-nom").value.trim(),
+    whatsapp: normaliserWhatsApp($("m-wa").value),
+    devise: $("m-devise").value,
+    ville: $("m-ville").value.trim() || null,
+    description: $("m-desc").value.trim() || null,
+    theme_couleur: etat.couleur,
+    theme_mode: etat.mode
+  };
+  if (!maj.nom) return montre("m-erreur", "Indiquez le nom de la boutique.");
+  if (!whatsappValide(maj.whatsapp)) return montre("m-erreur", "Numéro WhatsApp invalide. Exemple : +243812345678.");
+  if (!/^#[0-9A-Fa-f]{6}$/.test(maj.theme_couleur)) return montre("m-erreur", "Couleur invalide.");
+  const btn = $("btn-enregistrer"); btn.disabled = true;
+  const { data, error } = await sb.from("boutiques").update(maj).eq("id", etat.boutique.id).select("*").single();
+  btn.disabled = false;
+  if (error) return montre("m-erreur", messageErreur(error));
+  etat.boutique = data;
+  $("t-nom").textContent = data.nom;
+  majLiens(); dessinerProduits(); chargerStats();
+  toast("Modifications enregistrées");
+});
+
+// ----- Abonnement -----
+function dessinerAbonnement() {
+  const b = etat.boutique;
+  const paye = b.paye_jusqu_au && new Date(b.paye_jusqu_au) > new Date();
+  const jours = joursRestants(b.essai_jusqu_au);
+  const bandeau = $("bandeau-abo");
+  if (paye) {
+    $("abo-gros").textContent = "Actif";
+    $("abo-texte").textContent = "Votre abonnement est payé jusqu'au " + new Date(b.paye_jusqu_au).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + ".";
+    bandeau.hidden = true;
+  } else if (jours > 0) {
+    $("abo-gros").textContent = jours + (jours > 1 ? " jours" : " jour");
+    $("abo-texte").textContent = "d'essai gratuit restant" + (jours > 1 ? "s" : "") + ". Ensuite, 10 $ par mois.";
+    bandeau.className = "bandeau"; bandeau.hidden = jours > 3;
+    bandeau.replaceChildren(el("span", {}, "Votre essai se termine dans " + jours + (jours > 1 ? " jours." : " jour.")),
+      el("button", { type: "button", class: "lien", onclick: () => changerOnglet("abonnement") }, "Payer"));
+  } else {
+    $("abo-gros").textContent = "Essai terminé";
+    $("abo-texte").textContent = "Payez votre abonnement pour continuer à utiliser Dukaa.";
+    bandeau.className = "bandeau alerte"; bandeau.hidden = false;
+    bandeau.replaceChildren(el("span", {}, "Votre essai gratuit est terminé."),
+      el("button", { type: "button", class: "lien", onclick: () => changerOnglet("abonnement") }, "Payer mon abonnement"));
+  }
+}
+$("btn-payer").addEventListener("click", () => {
+  if (!PAIEMENT_WHATSAPP) return toast("Le paiement sera bientôt disponible. L'équipe Dukaa vous contactera.");
+  const texte = "Bonjour Dukaa, je souhaite payer mon abonnement (10 $ / mois) pour la boutique « " + etat.boutique.nom + " » (" + etat.boutique.slug + ").";
+  window.open("https://wa.me/" + PAIEMENT_WHATSAPP.replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(texte), "_blank", "noopener");
+});
+
+// ================= DÉMARRAGE =================
+(async () => {
+  // Retour depuis un e-mail de réinitialisation : Supabase déclenche PASSWORD_RECOVERY.
+  if (/type=recovery/.test(location.hash)) { afficherVue("vue-mdp"); return; }
+  await router();
+})().catch(() => afficherAuth("connexion"));
+</script>
+</body>
+</html>
